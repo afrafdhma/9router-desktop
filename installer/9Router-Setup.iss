@@ -1,6 +1,8 @@
 ; Inno Setup 6 Script for 9Router Desktop Standalone Installer
 #define MyAppName "9Router"
-#define MyAppVersion "0.1.0"
+#ifndef MyAppVersion
+  #define MyAppVersion "0.6.13"
+#endif
 #define MyAppPublisher "9Router Desktop"
 #define MyAppExeName "9router-desktop.exe"
 
@@ -14,11 +16,11 @@ DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=..\dist
-OutputBaseFilename=9Router-Setup
+OutputBaseFilename=9Router-Setup-v{#MyAppVersion}
 SetupIconFile=..\assets\app.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
-Compression=lzma2/max
-SolidCompression=yes
+Compression=lzma2/fast
+SolidCompression=no
 WizardStyle=modern
 CloseApplications=force
 

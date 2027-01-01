@@ -1,0 +1,38 @@
+[package]
+name = "ninerouter-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "Standalone Rust desktop wrapper for 9router.com with persistent session and auto-authentication"
+
+[[bin]]
+name = "9router-desktop"
+path = "src/main.rs"
+
+[dependencies]
+# Native window & OS WebView (WebView2 on Windows, WebKit on macOS/Linux)
+tao = "0.38"
+wry = "0.58"
+
+# Native system tray icon & menu
+tray-icon = "0.29"
+
+# Authenticated encryption (AES-256-GCM) + OS credential store
+aes-gcm = "0.10"
+keyring = { version = "3.6", features = ["windows-native", "apple-native", "sync-secret-service"] }
+base64 = "0.22"
+
+# Lightweight config/vault serialization and platform directories
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+url = "2.5"
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "z"      # Optimize binary size for fast load & small footprint
+lto = "fat"          # Full link-time optimization across all crates
+codegen-units = 1    # Single codegen unit for maximum optimization
+panic = "abort"      # Remove unwinding tables to shrink binary
+strip = true         # Strip debug symbols from release executable

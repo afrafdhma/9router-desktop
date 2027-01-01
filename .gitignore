@@ -1,0 +1,17 @@
+# Rust build artifacts
+/target/
+*.pdb
+
+# Generated distribution bundles (uploaded via GitHub Releases)
+/dist/
+
+# Local runtime / sensitive data
+/runtime/
+*.enc
+*.enc.tmp
+config.json.tmp
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.log
